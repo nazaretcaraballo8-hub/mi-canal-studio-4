@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Canal Studio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; background: #111; color: #eee; }
+    textarea, input, button { width: 100%; margin-top: 8px; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #1c1c1c; color: #fff; box-sizing: border-box; }
+    button { background: #2563eb; border: none; font-weight: 600; }
+    pre { background: #0b0b0b; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h2>Mi Canal Studio</h2>
+  <input id="fileInput" type="file" accept=".md,.json,.js,.txt" />
+  <textarea id="feedback" rows="3" placeholder="Escribe qué quieres cambiar..."></textarea>
+  <button id="applyBtn">Aplicar cambio</button>
+  <pre id="out">Carga un archivo para empezar.</pre>
+  <script>
+    let nombre = "archivo.md";
+    const out = document.getElementById("out");
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      nombre = f.name;
+      out.textContent = await f.text();
+    });
+    document.getElementById("applyBtn").addEventListener("click", () => {
+      const txt = document.getElementById("feedback").value.trim();
+      if (!txt) return;
+      out.textContent += `\n\n// [CAMBIO -> ${nombre}]: ${txt}`;
+    });
+  </script>
+</body>
+</html>
